@@ -1,71 +1,41 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\SapaController;
-use App\Http\Controllers\ProductController;
-
-Route::get('/sapa', [SapaController::class, 'index']);
-
 Route::get('/', function () {
     return view('pages.beranda');
 });
 
 Route::get('/about', function () {
     return view('pages.about', [
-        'nama'=> 'Arvin Z. Tehubyuluw',
-        'kelas'=> 'TRM-04',
-        'nim' => '707082400017',
-    ]);
-});
-
-
-Route::get ('/hello',function (){
-    return view ('pages.hello');
-
-});
-
-Route::get ('/profile',function (){
-    return view ('pages.profile');
-
-});
-
-
-Route::get ('home',function (){
-    return view ('pages.home');
-
-});
-
-
-Route::get('/', function () {
-    return view('pages.beranda');
-});
-
-
-//modul 6.7
-Route::get('/about', function () {
-    return view('pages.about', [
-        'nama'=> 'Arvin Z. Tehubyuluw',
-        'kelas'=> 'TRM-48',
+        'nama'=> 'Arvin Zhafir Tehubyuluw',
+        'kelas'=> 'TRM-48-04',
         'nim' => '707082400017',
     ]);
 });
 
 Route::view('/contact', 'pages.contact');
-Route::view('/product', 'pages.product');
 
-
-Route::get('/product', function () {
-    $matakuliah = [
-        ['Laptop', 10, 750000],
-        ['Mouse', 25, 10000],
-        ['Keyboard', 10, 12000],
-        ['Monitor', 8, 12000],
-    ];
-    return view('pages.product',
-     ['matakuliah' => $matakuliah]);
-});
-
-Route::get('/product', [ProductController::class, 'index']); //untuk menampilkan data 
+// satu controller bisa memiliki beberapa method (perintah)
+// untuk menampilkan data dari database
+Route::get('/product', [ProductController::class, 'index']);
+// menampilkan halaman form insert data (wajib di atas /product/{id})
 Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
+// memasukan data dari form yang diisikan ke dalam database
 Route::post('/product', [ProductController::class, 'store']);
+
+// menampilkan detail data produk berdasarkan id tertentu
+Route::get('/product/{id}', [ProductController::class, 'show']);
+
+// menampilkan halaman form untuk merubah data
+Route::get('/product/{id}/edit', [ProductController::class, 'edit']);
+// menyimpan data yang sudah dirubah pada form edit data
+Route::put('/product/{id}', [ProductController::class, 'update']);
+
+// menghapus data berdasarkan id yang kita pilih
+Route::delete('/product/{id}', [ProductController::class, 'destroy']);
+
+// membuat routing menggunakan resource controller untuk kategori produk (dibuat pada B.3)
+Route::resource('/category', CategoryController::class);
